@@ -151,6 +151,83 @@ body {
   }
 }
 
+/*
+ * CINEMATIC NAME INTRO (IntroOverlay.tsx) — metallic gold letters that
+ * slam in one by one, a gold rule that grows, then the curtain lifts.
+ * The metallic look is a wide gold gradient clipped to the text, with a
+ * slow shine sweep (background-position) running across it once.
+ */
+.intro-letter {
+  display: inline-block;
+  opacity: 0;
+  /* Metallic gold lives on EACH letter: background-clip:text on the
+     parent would break once the letters are transformed/filtered. */
+  background-image: linear-gradient(
+    100deg,
+    #8a5a13 0%,
+    #d99a2b 28%,
+    #fff0bd 50%,
+    #d99a2b 72%,
+    #8a5a13 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    intro-letter-in 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) both,
+    intro-shine 2.4s ease-out 0.35s both;
+}
+@keyframes intro-shine {
+  from {
+    background-position: 110% 0;
+  }
+  to {
+    background-position: -110% 0;
+  }
+}
+@keyframes intro-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotate(2.5deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+    filter: blur(0);
+  }
+}
+.intro-line {
+  opacity: 0;
+  transform-origin: center;
+  animation: intro-line-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes intro-line-grow {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+.intro-fade-in {
+  opacity: 0;
+  animation: intro-fade 0.7s ease both;
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Lenis recommended base styles */
 html.lenis,
 html.lenis body {

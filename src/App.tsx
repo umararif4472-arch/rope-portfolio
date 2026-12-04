@@ -27,6 +27,7 @@ import { lenisRef } from './hooks/lenisRef';
 import { useGuideDirector } from './hooks/useGuideDirector';
 import Navbar from './components/Navbar';
 import LoadingScreen from './components/LoadingScreen';
+import IntroOverlay from './components/IntroOverlay';
 import SpeechBubble from './components/SpeechBubble';
 import GuideMedallion from './components/GuideMedallion';
 import GuideModel3D from './components/GuideModel3D';
@@ -71,6 +72,12 @@ function webglAvailable(): boolean {
 export default function App() {
   const [webgl] = useState(webglAvailable);
   const [loadingDone, setLoadingDone] = useState(false);
+  // Cinematic name intro: 'revealed' starts the welcome sequence and
+  // re-enables scroll (fires as the curtain begins to lift); 'mounted'
+  // keeps the overlay in the tree until its lift animation ends.
+  // Reduced motion skips the intro entirely.
+  const [introRevealed, setIntroRevealed] = useState(prefersReducedMotion);
+  const [introMounted, setIntroMounted] = useState(!prefersReducedMotion);
   const [modelFailed, setModelFailed] = useState(false);
   const { progress, active } = useProgress();
   const lastSaidSection = useRef<string | null>(null);
@@ -97,6 +104,14 @@ export default function App() {
       lenisRef.current = null;
     };
   }, []);
+
+  // Hold the page still while the name intro plays.
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (introRevealed) lenis.start();
+    else lenis.stop();
+  }, [introRevealed]);
 
   // ---- section triggers ------------------------------------------------------
   useEffect(() => {
@@ -178,7 +193,7 @@ export default function App() {
   }, [progress, active, loadingDone]);
 
   useEffect(() => {
-    if (!loadingDone) return;
+    if (!loadingDone || !introRevealed) return;
     const store = useStore.getState();
     // In 3D mode he drops in (≈1 s of spring + swing) first; in fixed
     // image mode he is simply THERE — stuck — from the first frame.
@@ -195,7 +210,7 @@ export default function App() {
       window.clearTimeout(waveTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [loadingDone]);
+  }, [loadingDone, introRevealed]);
 
   return (
     <div className="min-h-screen bg-[#071512] font-sans text-white antialiased">
@@ -248,6 +263,12 @@ export default function App() {
       )}
 
       <LoadingScreen done={loadingDone} />
+      {introMounted && (
+        <IntroOverlay
+          onReveal={() => setIntroRevealed(true)}
+          onFinished={() => setIntroMounted(false)}
+        />
+      )}
     </div>
   );
 }
