@@ -357,9 +357,9 @@ export default function DotPortrait() {
         {!failed && (
           <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
         )}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/55 to-transparent px-4 pb-3 pt-8 text-[11px] font-medium uppercase tracking-widest text-white/85">
-          <span>{showPhoto ? 'The real me' : 'Made of dots'}</span>
-          <span>{showPhoto ? 'Click to rebuild' : 'Move to turn · Click to reveal'}</span>
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/55 to-transparent px-4 pb-3 pt-8 text-[11px] font-medium uppercase tracking-widest text-white/85">
+          <span className="shrink-0">{showPhoto ? 'The real me' : 'Made of dots'}</span>
+          <span className="text-right">{showPhoto ? 'Tap to rebuild' : 'Move to turn · Tap to reveal'}</span>
         </span>
       </div>
       <figcaption className="mt-3 text-sm text-white/50">
