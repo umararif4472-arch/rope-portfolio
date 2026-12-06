@@ -1,7 +1,9 @@
-/** Hero — the first screen. Big type on the left; the right side is kept
- *  visually open because that's where the 3D guide hangs from his rope. */
+/** Hero — the first screen. Big type on the left; on the right, Umar's
+ *  dot-sculpture portrait (the 3D guide still hangs at the far top-right
+ *  edge, clear of the portrait). */
 import { SITE } from '../config/site';
 import { lenisRef } from '../hooks/lenisRef';
+import DotPortrait from '../components/DotPortrait';
 
 export default function Hero() {
   const go = (id: string) => {
@@ -22,6 +24,7 @@ export default function Hero() {
         aria-hidden="true"
       />
       <div className="mx-auto w-full max-w-6xl px-5 py-20">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="max-w-2xl">
           {/* Audit fix: on small screens the one-line pill ran UNDER the
               stuck guide medallion and its text was partially hidden.
@@ -61,6 +64,10 @@ export default function Hero() {
           <p className="reveal mt-10 text-sm text-white/50">
             Psst — the little guy hanging on the right is my guide. Scroll slowly… he scares easily. 🪢
           </p>
+        </div>
+        <div className="reveal flex justify-center lg:justify-end">
+          <DotPortrait />
+        </div>
         </div>
       </div>
     </section>
