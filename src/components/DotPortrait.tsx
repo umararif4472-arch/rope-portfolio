@@ -11,7 +11,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 
-const SRC = '/portrait-dots-v1.jpg';
+const SRC = '/portrait-dots-v1.jpg'; // sampled for the light dots
+const CUTOUT = '/portrait-cutout-v1.webp'; // the visible photo, background removed
 const GRID = 120; // sampling resolution (GRID x GRID cells max)
 const BG_THRESHOLD = 0.8; // luminance above this can be background
 
@@ -110,6 +111,7 @@ export default function DotPortrait() {
     burstStart: -1,
   });
   const [failed, setFailed] = useState(false);
+  const [imgSrc, setImgSrc] = useState(CUTOUT);
 
   useEffect(() => {
     const img = new Image();
@@ -252,8 +254,8 @@ export default function DotPortrait() {
             ref={wrapRef}
             role="button"
             tabIndex={0}
-            aria-label="Clear portrait of Umar Arif Rana with golden dotted light over it. Activate to burst the lights."
-            className="relative aspect-square w-full cursor-pointer overflow-hidden rounded-3xl ring-1 ring-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
+            aria-label="Clear portrait of Umar Arif Rana, background removed, with golden dotted light over it. Activate to burst the lights."
+            className="relative aspect-square w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
             onPointerMove={onPointer}
             onClick={burst}
             onKeyDown={(e) => {
@@ -263,26 +265,30 @@ export default function DotPortrait() {
               }
             }}
           >
+            {/* soft gold glow behind him, now that the backdrop is gone */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-10 top-16 bottom-4 rounded-full bg-[#D99A2B]/15 blur-3xl"
+            />
             <img
-              src={SRC}
-              alt="Umar Arif Rana in a black suit, white shirt and black tie"
+              src={imgSrc}
+              alt="Umar Arif Rana in a black suit, white shirt and black tie, background removed"
               className="absolute inset-0 h-full w-full object-cover"
               draggable={false}
-              onError={() => setFailed(true)}
+              onError={() => {
+                if (imgSrc !== SRC) setImgSrc(SRC);
+                else setFailed(true);
+              }}
             />
             {!failed && (
               <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
             )}
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 bg-gradient-to-t from-black/55 to-transparent px-4 pb-3 pt-8 text-[11px] font-medium uppercase tracking-widest text-white/85">
-              <span className="shrink-0">Dotted light</span>
-              <span className="text-right">Move to turn · Tap for a burst</span>
-            </span>
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-sm text-white/50">
-        My clear picture, lit by a few thousand golden light-dots — move your
-        cursor and the portrait turns with real depth.
+      <figcaption className="mt-3 text-center text-sm text-white/50">
+        My clear picture — background removed, lit by golden dotted light.
+        Move to turn · tap for a burst.
       </figcaption>
     </figure>
   );
