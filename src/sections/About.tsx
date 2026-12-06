@@ -1,5 +1,6 @@
 /** About — who Umar is, where he studies, and the short version of his story. */
 import { SITE } from '../config/site';
+import DotPortrait from '../components/DotPortrait';
 
 const FACTS = [
   { label: 'Based in', value: SITE.location },
@@ -46,6 +47,9 @@ export default function About() {
               </div>
             ))}
           </dl>
+          <div className="reveal mt-12">
+            <DotPortrait />
+          </div>
         </div>
       </div>
     </section>
