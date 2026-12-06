@@ -60,7 +60,16 @@ export default function Hero() {
             >
               Get in touch
             </button>
+            <a
+              href="/world/"
+              className="rounded-full bg-gradient-to-r from-[#7b2ff7] to-[#ff6b9d] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#7b2ff7]/30 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              🌆 Enter my 3D World
+            </a>
           </div>
+          <p className="reveal mt-4 text-sm text-white/50">
+            New — my portfolio as a playable 3D city: ride the scooter, take the tower lift, and find my projects floating in the clouds.
+          </p>
           <p className="reveal mt-10 text-sm text-white/50">
             Psst — the little guy hanging on the right is my guide. Scroll slowly… he scares easily. 🪢
           </p>

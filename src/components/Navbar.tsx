@@ -78,6 +78,14 @@ export default function Navbar() {
               </button>
             </li>
           ))}
+          <li className="shrink-0">
+            <a
+              href="/world/"
+              className="rounded-full px-2 py-3 text-xs font-bold text-[#ffb3cd] ring-1 ring-[#ff6b9d]/40 transition-colors hover:bg-[#ff6b9d]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b9d] sm:px-3 sm:py-2 sm:text-sm"
+            >
+              🌆 3D World
+            </a>
+          </li>
           <li className="ml-1 hidden md:block">
             <a
               href={CONTACT.github}
