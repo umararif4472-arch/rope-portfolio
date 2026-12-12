@@ -1,0 +1,41 @@
+# Umar Arif Rana
+
+> Umar Arif Rana is a Software Engineering student at Riphah International
+> University, Sahiwal, and a web and mobile (Flutter) developer from
+> Sahiwal, Punjab, Pakistan. He builds full products end to end: web apps,
+> Android apps, marketplaces, and interactive 3D experiences.
+
+## Projects
+
+- NeighborMart — a live marketplace for items & tools, vehicles,
+  properties, and arenas & venues, with Borrow / Rent / Sell listings.
+  Built for the whole world, Pakistan specially. AI camera listing,
+  Smart Search, and an AI Voice Advisor that understands English, Urdu,
+  and Roman Urdu. Live: https://neighbormart-7eff0.web.app
+- PaperPilot — an offline-first Android document toolkit (Flutter):
+  open, edit, convert, scan, and organize PDF, Word, Excel, PowerPoint,
+  text, and image files on-device, with user-created subjects and
+  on-device OCR text extraction.
+- HomeSplit / SharedNest — a shared-living expense app built for the
+  Riphah Computing Challenge Cup (RC3): exact bill splitting, settlements,
+  and receipt verification. Flutter + Node API.
+- SmileCare Dental — a dental clinic website with online appointment
+  booking and a 3D teeth model. React + Django.
+  Live: https://smilecare-dental-clinic.web.app/
+- Target Reviews Scraper — a Python/Flask tool built during an IT
+  internship at Artistic Milliners that collects product reviews through
+  public APIs at zero monthly cost.
+  Code: https://github.com/umararif4472-arch/target-reviews-scraper
+- PatternLab — a Flutter architecture lab: feature-first clean
+  architecture, Riverpod, Bloc/Cubit, offline-first caching.
+- Umar's World — a walkable 3D portfolio city (Three.js) with a rideable
+  scooter and a tower lift to a project gallery.
+  Live: https://umararifrana.web.app/world/
+  Code: https://github.com/umararif4472-arch/umar-3d-world
+
+## Links
+
+- Portfolio: https://umararifrana.web.app/
+- 3D World: https://umararifrana.web.app/world/
+- GitHub: https://github.com/umararif4472-arch
+- LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
