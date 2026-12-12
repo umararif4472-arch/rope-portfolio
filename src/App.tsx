@@ -16,7 +16,7 @@
  *     FallbackGuide — everything else works identically. (Fixed image
  *     mode doesn't need WebGL at all — no canvas is rendered.)
  */
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -30,9 +30,14 @@ import LoadingScreen from './components/LoadingScreen';
 import IntroOverlay from './components/IntroOverlay';
 import SpeechBubble from './components/SpeechBubble';
 import GuideMedallion from './components/GuideMedallion';
-import GuideModel3D from './components/GuideModel3D';
 import FallbackGuide from './components/FallbackGuide';
-import Scene from './three/Scene';
+
+// Three.js layers load as separate chunks so the page content paints
+// before the 3D code arrives. The medallion covers the guide's spot
+// until GuideModel3D mounts; choreography lives inside the components
+// and is untouched.
+const GuideModel3D = lazy(() => import('./components/GuideModel3D'));
+const Scene = lazy(() => import('./three/Scene'));
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Skills from './sections/Skills';
@@ -237,7 +242,9 @@ export default function App() {
               in an anchored container. No <Scene/>, no physics — only
               subtle life (sway/breathing/looks) and the up/down
               arrival routine, both driven inside GuideModel3D. */}
-          <GuideModel3D onFail={() => setModelFailed(true)} />
+          <Suspense fallback={<GuideMedallion />}>
+            <GuideModel3D onFail={() => setModelFailed(true)} />
+          </Suspense>
           <SpeechBubble />
         </>
       ) : IMAGE_FIXED || MODEL3D ? (
@@ -251,7 +258,9 @@ export default function App() {
         </>
       ) : webgl ? (
         <>
-          <Scene />
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
           {/* With the (non-fixed) image guide on, the visible character
               is Umar's real avatar medallion; the 3D rope still renders
               inside <Scene/>. */}

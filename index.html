@@ -21,7 +21,7 @@
     <title>Umar Arif Rana — Web &amp; Mobile Developer</title>
     <meta
       name="description"
-      content="Portfolio of Umar Arif Rana, a Software Engineering student and web/mobile developer from Sahiwal, Punjab, Pakistan. Creator of NeighborMart, a live marketplace app."
+      content="Portfolio of Umar Arif Rana — Software Engineering student and web/mobile developer from Sahiwal, Pakistan. Creator of NeighborMart, a live marketplace."
     />
     <meta name="author" content="Umar Arif Rana" />
 
@@ -34,9 +34,19 @@
     />
     <meta
       property="og:image"
-      content="https://umararifrana.web.app/guide-fallback.webp"
+      content="https://umararifrana.web.app/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Umar Arif Rana — Web & Mobile Developer, Sahiwal, Pakistan"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://umararifrana.web.app/og-image.jpg"
+    />
     <meta name="twitter:title" content="Umar Arif Rana — Web & Mobile Developer" />
     <meta
       name="twitter:description"
@@ -69,7 +79,92 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Static fallback content: genuine page content for crawlers and
+         no-JS visitors. React replaces everything inside #root on mount,
+         so JS visitors see the interactive portfolio instead. -->
+    <div id="root">
+      <main
+        style="
+          min-height: 100vh;
+          background: #071512;
+          color: #f6ebdd;
+          font-family: Inter, system-ui, sans-serif;
+          padding: 4rem 1.5rem;
+          line-height: 1.6;
+        "
+      >
+        <div style="max-width: 44rem; margin: 0 auto">
+          <h1 style="font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem">
+            Umar Arif Rana — Web &amp; Mobile Developer
+          </h1>
+          <p style="color: #c9d6cf; margin: 0 0 1rem">
+            I am a Software Engineering student at Riphah International
+            University, Sahiwal, and a web and mobile developer from Sahiwal,
+            Punjab, Pakistan. I build full products end to end — React and
+            TypeScript on the web, Flutter on Android, with Firebase,
+            Django, and Flask back ends. This portfolio is interactive: a 3D
+            guide on a rope shows you around, and you can walk through my
+            projects in a 3D city.
+          </p>
+          <h2 style="color: #d99a2b; font-size: 1.25rem; margin: 2rem 0 0.75rem">
+            Projects
+          </h2>
+          <ul style="color: #c9d6cf; padding-left: 1.25rem; margin: 0">
+            <li>
+              <a href="https://neighbormart-7eff0.web.app" style="color: #d99a2b">NeighborMart</a>
+              — a live marketplace for items &amp; tools, vehicles,
+              properties, and arenas &amp; venues, with Borrow / Rent / Sell
+              listings, an AI camera that fills listings from a photo, and
+              Smart Search in English, Urdu, and Roman Urdu. Built for the
+              whole world, Pakistan specially.
+            </li>
+            <li>
+              PaperPilot — an offline-first Android document toolkit
+              (Flutter) to open, edit, convert, scan, and organize PDF,
+              Word, Excel, PowerPoint, text, and image files on-device,
+              with user-created subjects and on-device OCR.
+            </li>
+            <li>
+              <a href="https://umararif4472-arch.github.io/homesplit-web/" style="color: #d99a2b">HomeSplit (SharedNest)</a>
+              — shared-living expense splitter built at the Riphah Computing
+              Challenge Cup, with exact bill splitting and receipt
+              verification.
+            </li>
+            <li>
+              <a href="https://smilecare-dental-clinic.web.app/" style="color: #d99a2b">SmileCare Dental</a>
+              — a dental clinic website with online appointment booking and
+              a 3D teeth model, built with React and Django.
+            </li>
+            <li>
+              <a href="https://github.com/umararif4472-arch/target-reviews-scraper" style="color: #d99a2b">Target Reviews Scraper</a>
+              — a Python/Flask tool built during my IT internship at
+              Artistic Milliners that collects product reviews through
+              public APIs at zero monthly cost.
+            </li>
+            <li>
+              PatternLab — a Flutter architecture lab: feature-first clean
+              architecture, Riverpod and Bloc side by side, offline-first
+              caching.
+            </li>
+            <li>
+              <a href="https://umararifrana.web.app/world/" style="color: #d99a2b">Umar's World</a>
+              — a walkable 3D portfolio city with a rideable scooter and a
+              tower lift to a project gallery.
+            </li>
+          </ul>
+          <h2 style="color: #d99a2b; font-size: 1.25rem; margin: 2rem 0 0.75rem">
+            Contact
+          </h2>
+          <p style="color: #c9d6cf; margin: 0">
+            <a href="https://github.com/umararif4472-arch" style="color: #d99a2b">GitHub</a>
+            ·
+            <a href="https://www.linkedin.com/in/umar-arif-rana-36118a382/" style="color: #d99a2b">LinkedIn</a>
+            ·
+            <a href="mailto:umararif4472@gmail.com" style="color: #d99a2b">umararif4472@gmail.com</a>
+          </p>
+        </div>
+      </main>
+    </div>
     <noscript>
       <p style="padding: 2rem; font-family: sans-serif">
         This portfolio needs JavaScript for its interactive 3D guide — but you
