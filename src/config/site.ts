@@ -38,13 +38,8 @@ export const SITE = {
 export const CONTACT = {
   email: 'umararif4472@gmail.com',
   github: 'https://github.com/umararif4472-arch',
-  /**
-   * TODO: paste your real LinkedIn profile URL here, e.g.
-   * 'https://www.linkedin.com/in/your-handle'
-   * The LinkedIn button stays hidden while this is empty — we never invent
-   * a profile link.
-   */
-  linkedin: '',
+  /** Umar's real LinkedIn profile (verified from his signed-in profile). */
+  linkedin: 'https://www.linkedin.com/in/umar-arif-rana-36118a382/',
 };
 
 // ---------------------------------------------------------------------------
@@ -92,7 +87,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     title: 'NeighborMart',
-    tagline: 'A 4-section local marketplace for borrowing, renting and selling — live in production.',
+    tagline: 'A 4-section marketplace for borrowing, renting and selling — made in Pakistan, for everyone, live in production.',
     description:
       'NeighborMart is a complete marketplace (Flutter app + React web) with four sections — Items & Tools, Vehicles, Properties and Arenas & Venues — where neighbours borrow, rent and sell in PKR. It runs on Firebase with Cloudinary photo uploads, trust scores, an admin moderation panel and a fully verified test suite (500+ automated tests across app and web). I designed, built and shipped it solo.',
     tech: ['Flutter', 'React', 'TypeScript', 'Firebase', 'Cloudinary'],
