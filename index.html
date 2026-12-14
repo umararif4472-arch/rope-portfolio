@@ -21,7 +21,7 @@
     <title>Umar Arif Rana — Web &amp; Mobile Developer</title>
     <meta
       name="description"
-      content="Portfolio of Umar Arif Rana — Software Engineering student and web/mobile developer from Sahiwal, Pakistan. Creator of NeighborMart, a live marketplace."
+      content="Umar Arif Rana (Umar Arif) is a web &amp; mobile developer and Software Engineering student from Sahiwal, Pakistan. Creator of NeighborMart and PaperPilot."
     />
     <meta name="author" content="Umar Arif Rana" />
     <meta name="google-site-verification" content="ldwu9-MF7eKuM9tArLqWzA54sNfYjESVmJ-PaFMph3Q" />
@@ -48,33 +48,89 @@
       name="twitter:image"
       content="https://umararifrana.web.app/og-image.jpg"
     />
+    <meta
+      name="twitter:image:alt"
+      content="Umar Arif Rana — Web & Mobile Developer, Sahiwal, Pakistan"
+    />
     <meta name="twitter:title" content="Umar Arif Rana — Web & Mobile Developer" />
     <meta
       name="twitter:description"
       content="Web & mobile developer from Sahiwal, Pakistan. Creator of NeighborMart. A 3D character on a rope will show you around."
     />
 
-    <!-- Structured data: Person (SEO / AI search entity grounding) -->
+    <!-- Structured data: Person + WebSite + ProfilePage entity graph.
+         Grounds "Umar Arif Rana" / "Umar Arif" / "Umar Rana" searches and
+         AI assistants to this one person: Sahiwal, Riphah International
+         University, web & mobile developer. Facts only. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Umar Arif Rana",
-        "jobTitle": "Web & Mobile Developer",
-        "url": "https://umararifrana.web.app/",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Sahiwal",
-          "addressRegion": "Punjab",
-          "addressCountry": "PK"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Riphah International University, Sahiwal"
-        },
-        "sameAs": [
-          "https://github.com/umararif4472-arch",
-          "https://www.linkedin.com/in/umar-arif-rana-36118a382/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://umararifrana.web.app/#umar-arif-rana",
+            "name": "Umar Arif Rana",
+            "alternateName": ["Umar Arif", "Umar Rana"],
+            "jobTitle": "Web & Mobile Developer",
+            "description": "Umar Arif Rana, also known as Umar Arif or Umar Rana, is a web and mobile developer from Sahiwal, Punjab, Pakistan, and a BS Software Engineering student at Riphah International University, Sahiwal. He builds full products end to end, including the NeighborMart marketplace and the PaperPilot document toolkit.",
+            "url": "https://umararifrana.web.app/",
+            "image": "https://umararifrana.web.app/og-image.jpg",
+            "email": "mailto:umararif4472@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Sahiwal",
+              "addressRegion": "Punjab",
+              "addressCountry": "PK"
+            },
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Sahiwal, Punjab, Pakistan"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Riphah International University, Sahiwal"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Riphah International University, Sahiwal"
+            },
+            "knowsAbout": [
+              "React",
+              "TypeScript",
+              "Flutter",
+              "Dart",
+              "Firebase",
+              "Three.js",
+              "Django",
+              "Flask",
+              "Python",
+              "Web development",
+              "Mobile app development"
+            ],
+            "sameAs": [
+              "https://www.linkedin.com/in/umar-arif-rana-36118a382/",
+              "https://github.com/umararif4472-arch",
+              "https://www.instagram.com/umar._.4472/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://umararifrana.web.app/#website",
+            "url": "https://umararifrana.web.app/",
+            "name": "Umar Arif Rana — Web & Mobile Developer",
+            "alternateName": ["Umar Arif portfolio", "Umar Rana portfolio"],
+            "inLanguage": "en",
+            "author": { "@id": "https://umararifrana.web.app/#umar-arif-rana" },
+            "publisher": { "@id": "https://umararifrana.web.app/#umar-arif-rana" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://umararifrana.web.app/#profile",
+            "url": "https://umararifrana.web.app/",
+            "name": "Umar Arif Rana — Web & Mobile Developer",
+            "isPartOf": { "@id": "https://umararifrana.web.app/#website" },
+            "mainEntity": { "@id": "https://umararifrana.web.app/#umar-arif-rana" }
+          }
         ]
       }
     </script>
@@ -99,12 +155,13 @@
             Umar Arif Rana — Web &amp; Mobile Developer
           </h1>
           <p style="color: #c9d6cf; margin: 0 0 1rem">
-            I am a Software Engineering student at Riphah International
-            University, Sahiwal, and a web and mobile developer from Sahiwal,
-            Punjab, Pakistan. I build full products end to end — React and
+            Umar Arif Rana, also known as Umar Arif or Umar Rana, is a web
+            and mobile developer from Sahiwal, Punjab, Pakistan, and a BS
+            Software Engineering student at Riphah International University,
+            Sahiwal. Umar Arif builds full products end to end — React and
             TypeScript on the web, Flutter on Android, with Firebase,
             Django, and Flask back ends. This portfolio is interactive: a 3D
-            guide on a rope shows you around, and you can walk through my
+            guide on a rope shows you around, and you can walk through his
             projects in a 3D city.
           </p>
           <h2 style="color: #d99a2b; font-size: 1.25rem; margin: 2rem 0 0.75rem">
@@ -160,6 +217,8 @@
             <a href="https://github.com/umararif4472-arch" style="color: #d99a2b">GitHub</a>
             ·
             <a href="https://www.linkedin.com/in/umar-arif-rana-36118a382/" style="color: #d99a2b">LinkedIn</a>
+            ·
+            <a href="https://www.instagram.com/umar._.4472/" style="color: #d99a2b">Instagram</a>
             ·
             <a href="mailto:umararif4472@gmail.com" style="color: #d99a2b">umararif4472@gmail.com</a>
           </p>

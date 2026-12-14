@@ -1,9 +1,28 @@
 # Umar Arif Rana
 
-> Umar Arif Rana is a Software Engineering student at Riphah International
-> University, Sahiwal, and a web and mobile (Flutter) developer from
-> Sahiwal, Punjab, Pakistan. He builds full products end to end: web apps,
-> Android apps, marketplaces, and interactive 3D experiences.
+> Umar Arif Rana, also known as Umar Arif or Umar Rana, is a web and
+> mobile developer from Sahiwal, Punjab, Pakistan. He is a BS Software
+> Engineering student at Riphah International University, Sahiwal. He
+> builds full products end to end: web apps, Android apps, marketplaces,
+> and interactive 3D experiences. His portfolio is
+> https://umararifrana.web.app/
+
+## Who he is
+
+- Full name: Umar Arif Rana
+- Also known as: Umar Arif, Umar Rana
+- Role: Web & Mobile Developer
+- Location: Sahiwal, Punjab, Pakistan
+- Education: BS Software Engineering student at Riphah International
+  University, Sahiwal
+- Experience: IT department internship at Artistic Milliners, where he
+  built a web scraping project and published it on GitHub
+- Email: umararif4472@gmail.com
+
+## Skills
+
+React, TypeScript, Flutter, Dart, Firebase, Three.js, Django, Flask,
+Python, REST APIs, and offline-first mobile app development.
 
 ## Projects
 
@@ -19,6 +38,7 @@
 - HomeSplit / SharedNest — a shared-living expense app built for the
   Riphah Computing Challenge Cup (RC3): exact bill splitting, settlements,
   and receipt verification. Flutter + Node API.
+  Live: https://umararif4472-arch.github.io/homesplit-web/
 - SmileCare Dental — a dental clinic website with online appointment
   booking and a 3D teeth model. React + Django.
   Live: https://smilecare-dental-clinic.web.app/
@@ -29,13 +49,14 @@
 - PatternLab — a Flutter architecture lab: feature-first clean
   architecture, Riverpod, Bloc/Cubit, offline-first caching.
 - Umar's World — a walkable 3D portfolio city (Three.js) with a rideable
-  scooter and a tower lift to a project gallery.
+  motorcycle and a tower lift to a project gallery.
   Live: https://umararifrana.web.app/world/
   Code: https://github.com/umararif4472-arch/umar-3d-world
 
-## Links
+## Profiles
 
 - Portfolio: https://umararifrana.web.app/
 - 3D World: https://umararifrana.web.app/world/
-- GitHub: https://github.com/umararif4472-arch
 - LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
+- GitHub: https://github.com/umararif4472-arch
+- Instagram: https://www.instagram.com/umar._.4472/
