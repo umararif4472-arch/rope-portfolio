@@ -20,7 +20,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useProgress } from '@react-three/drei';
+import { useLoadProgress } from './store/loadProgress';
 import { BUBBLE, CHARACTER, SECTIONS, WELCOME_TEXT } from './config/character';
 import { useStore, isMobileNow, prefersReducedMotion } from './store/useStore';
 import { lenisRef } from './hooks/lenisRef';
@@ -84,7 +84,7 @@ export default function App() {
   const [introRevealed, setIntroRevealed] = useState(prefersReducedMotion);
   const [introMounted, setIntroMounted] = useState(!prefersReducedMotion);
   const [modelFailed, setModelFailed] = useState(false);
-  const { progress, active } = useProgress();
+  const { progress, active } = useLoadProgress();
   const lastSaidSection = useRef<string | null>(null);
 
   useGuideDirector();

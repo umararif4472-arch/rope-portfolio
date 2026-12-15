@@ -62,6 +62,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { BUBBLE, CHARACTER, MODEL_PATH, ROPE, SECTIONS } from '../config/character';
+import { syncLoadProgress } from '../three/progressBridge';
 import type { SectionConfig } from '../config/character';
 import { SITE } from '../config/site';
 import {
@@ -720,6 +721,10 @@ export default function GuideModel3D({ onFail }: { onFail: () => void }) {
   const reducedSpokenRef = useRef<SectionConfig['id'] | null>(null);
   /** Token of the current arrival speech lock (store-owned). */
   const speechTokenRef = useRef(0);
+
+  // Feed drei's asset progress into the main bundle's tiny store
+  // (keeps drei/Three.js out of the first download).
+  useEffect(syncLoadProgress, []);
 
   useEffect(() => {
     // Publish his fixed geometry for the speech bubble — on mount and

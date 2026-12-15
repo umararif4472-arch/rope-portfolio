@@ -1,17 +1,19 @@
 /**
  * LoadingScreen — shown while the 3D model (and page) loads.
  *
- * Progress comes from drei's useProgress, which tracks every asset the
- * 3D layer requests (including model.glb — even when it 404s and the
- * procedural character takes over, loading still "completes").
+ * Progress comes from our load-progress store, which the lazy 3D chunks
+ * feed from drei's useProgress (every asset the 3D layer requests,
+ * including model.glb — even when it 404s and the procedural character
+ * takes over, loading still "completes"). Reading our own store keeps
+ * drei/Three.js out of the main bundle.
  * A safety timeout in App.tsx guarantees the welcome sequence starts
  * even if progress reporting behaves oddly.
  */
-import { useProgress } from '@react-three/drei';
+import { useLoadProgress } from '../store/loadProgress';
 import { SITE } from '../config/site';
 
 export default function LoadingScreen({ done }: { done: boolean }) {
-  const { progress, active } = useProgress();
+  const { progress, active } = useLoadProgress();
   const shown = Math.max(progress, done ? 100 : 0);
 
   return (

@@ -10,9 +10,13 @@
 import { useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import RopeCharacter from './RopeCharacter';
+import { syncLoadProgress } from './progressBridge';
 
 export default function Scene() {
   const [frameloop, setFrameloop] = useState<'always' | 'never'>('always');
+
+  // Feed drei's asset progress into the main bundle's tiny store.
+  useEffect(syncLoadProgress, []);
 
   useEffect(() => {
     const onVisibility = () =>
