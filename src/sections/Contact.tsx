@@ -1,27 +1,58 @@
 /**
- * Contact — frontend-only form + social links.
+ * Contact — form + social links.
  *
- * Submitting opens the visitor's email app with a pre-filled message
- * (mailto:). To switch to EmailJS later: install @emailjs/browser, then
- * replace the handler below with emailjs.send(SERVICE_ID, TEMPLATE_ID, …)
- * using keys from your EmailJS dashboard — nothing else needs to change.
+ * Submitting POSTs to FormSubmit's free AJAX endpoint, which emails the
+ * message to Umar — no mail app needed on the visitor's device (the old
+ * mailto:-only flow errored for visitors without one, 2026-12-15).
+ * If the fetch fails, an honest error shows with a direct-email /
+ * mailto fallback so the message can still reach him.
  */
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { CONTACT, SITE } from '../config/site';
 
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
 
-  const onSubmit = (e: FormEvent) => {
+  const mailtoHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+    `Portfolio message from ${name || 'a visitor'}`,
+  )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio message from ${name || 'a visitor'}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio message from ${name || 'a visitor'}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as
+        | { success?: boolean | string }
+        | null;
+      if (!res.ok || !(data?.success === true || data?.success === 'true')) {
+        throw new Error('FormSubmit did not accept the message');
+      }
+      setStatus('sent');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setStatus('error');
+    }
   };
 
   const inputCls =
@@ -122,13 +153,29 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              className="w-full rounded-full bg-[#D99A2B] px-6 py-3 text-sm font-bold text-[#071512] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              disabled={status === 'sending'}
+              aria-busy={status === 'sending'}
+              className="w-full rounded-full bg-[#D99A2B] px-6 py-3 text-sm font-bold text-[#071512] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-wait disabled:opacity-60"
             >
-              Send message →
+              {status === 'sending' ? 'Sending…' : 'Send message →'}
             </button>
-            {sent && (
+            {status === 'sent' && (
               <p className="text-center text-sm text-[#D99A2B]" role="status">
-                Your email app should have opened with the message ready — just press send there. 📩
+                Message sent — Umar will reply soon. 📩
+              </p>
+            )}
+            {status === 'error' && (
+              <p className="text-center text-sm text-white/80" role="alert">
+                Sorry, the message could not be sent from here. Please email
+                me directly at{' '}
+                <a
+                  href={mailtoHref}
+                  className="font-medium text-[#D99A2B] underline underline-offset-4 hover:text-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
+                >
+                  {CONTACT.email}
+                </a>{' '}
+                — tapping the address opens your email app with your message
+                ready.
               </p>
             )}
           </form>
