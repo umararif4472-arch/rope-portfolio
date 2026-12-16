@@ -1,9 +1,12 @@
 /**
  * ProjectModal — detail view for a project card.
- * Accessible dialog: labelled, Esc to close, click-the-backdrop to close,
- * focus returns naturally, and body scroll is locked via Lenis stop/start.
+ * Accessible dialog: labelled by its heading, Esc to close,
+ * click-the-backdrop to close, and body scroll is locked via Lenis
+ * stop/start. Focus moves into the dialog on open, Tab is trapped
+ * inside it (keyboard users must not tab into the page behind), and
+ * focus returns to the project card that opened it on close.
  */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Project } from '../config/site';
 import { lenisRef } from '../hooks/lenisRef';
 
@@ -14,17 +17,51 @@ export default function ProjectModal({
   project: Project;
   onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // Latest onClose without re-running the mount effect (the parent
+  // passes an inline arrow; re-running would steal/restore focus).
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    closeRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     lenisRef.current?.stop();
     return () => {
       window.removeEventListener('keydown', onKey);
       lenisRef.current?.start();
+      previouslyFocused?.focus();
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div
@@ -33,9 +70,10 @@ export default function ProjectModal({
       role="presentation"
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={`${project.title} — project details`}
+        aria-labelledby="project-modal-title"
         className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-[#0b2420] p-6 shadow-2xl ring-1 ring-white/10 sm:rounded-3xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
@@ -61,11 +99,12 @@ export default function ProjectModal({
         )}
 
         <div className="flex items-start justify-between gap-4">
-          <h3 className="text-2xl font-bold text-white">{project.title}</h3>
+          <h3 id="project-modal-title" className="text-2xl font-bold text-white">{project.title}</h3>
           <button
+            ref={closeRef}
             onClick={onClose}
             aria-label="Close project details"
-            className="rounded-full bg-white/10 px-3 py-1.5 text-sm text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-sm text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
           >
             ✕
           </button>
