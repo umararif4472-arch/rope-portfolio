@@ -42,6 +42,7 @@ import Hero from './sections/Hero';
 import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
+import SpaceChapter from './sections/SpaceChapter';
 import Experience from './sections/Experience';
 import Contact from './sections/Contact';
 
@@ -232,6 +233,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <SpaceChapter />
         <Experience />
         <Contact />
       </main>

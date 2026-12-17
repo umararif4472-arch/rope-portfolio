@@ -519,7 +519,7 @@ export const BUBBLE = {
 // Sections — order, guide animation, bubble text, and where he hangs
 // ---------------------------------------------------------------------------
 export interface SectionConfig {
-  id: 'hero' | 'about' | 'skills' | 'projects' | 'experience' | 'contact';
+  id: 'hero' | 'about' | 'skills' | 'projects' | 'orbit' | 'experience' | 'contact';
   /** Nav label. */
   label: string;
   /** Mood/animation he plays when this section arrives. */
@@ -568,6 +568,14 @@ export const SECTIONS: SectionConfig[] = [
     bubbleText: "This is his Projects section — here are the things he's built. Click any card to see details!",
     mobileBubbleText: "Projects! Click any card to see details!",
     hangDepth: 0.52,
+  },
+  {
+    id: 'orbit',
+    label: 'Orbit',
+    animation: 'point',
+    bubbleText: "Welcome to orbit! Seven of his real builds circle this planet — keep scrolling and each one swings into view. 🪐",
+    mobileBubbleText: 'In orbit! Scroll — each project swings into view. 🪐',
+    hangDepth: 0.46,
   },
   {
     id: 'experience',
