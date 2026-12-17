@@ -1,5 +1,6 @@
 /** About — who Umar is, where he studies, and the short version of his story. */
 import { SITE } from '../config/site';
+import ChapterTag from '../components/ChapterTag';
 
 const FACTS = [
   { label: 'Based in', value: SITE.location },
@@ -18,7 +19,8 @@ export default function About() {
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-3xl pr-0 sm:pr-24">
-          <h2 className="reveal text-3xl font-black tracking-tight text-white sm:text-5xl">
+          <ChapterTag index="02" name="Mission" />
+          <h2 className="reveal mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
             About <span className="text-[#D99A2B]">me</span>
           </h2>
           <p className="reveal mt-6 text-base leading-relaxed text-white/75 sm:text-lg">
@@ -37,7 +39,7 @@ export default function About() {
             {FACTS.map((f) => (
               <div
                 key={f.label}
-                className="reveal rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10"
+                className="reveal cosmic-card rounded-2xl p-5 ring-1 ring-white/10"
               >
                 <dt className="text-xs font-semibold uppercase tracking-widest text-[#D99A2B]">
                   {f.label}

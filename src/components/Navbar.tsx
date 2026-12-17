@@ -22,7 +22,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#071512]/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#050a14]/75 backdrop-blur-md">
       {/* The right padding is NOT decoration — it reserves the stuck
           guide's strip. His static rope hangs at a fixed x near the right
           edge (mobile: viewport −66…−62px; ≥768px: −98…−94px) and crosses
@@ -40,8 +40,9 @@ export default function Navbar() {
           className="flex shrink-0 items-center gap-2.5 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
           aria-label={`${SITE.name} — back to top`}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D99A2B] text-sm font-black text-[#071512]">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#D99A2B] text-sm font-black text-[#050a14]">
             {SITE.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
+            <span className="pointer-events-none absolute left-1/2 top-1/2 h-[15px] w-[46px] -translate-x-1/2 -translate-y-1/2 -rotate-[16deg] rounded-[50%] border border-[#D99A2B]/70" aria-hidden="true" />
           </span>
           {/* Name waits for lg: at md widths the links row needs the room
               next to the reserved rope strip (and the name used to wrap
@@ -83,7 +84,7 @@ export default function Navbar() {
               href="/world/"
               className="rounded-full px-2 py-3 text-xs font-bold text-[#ffb3cd] ring-1 ring-[#ff6b9d]/40 transition-colors hover:bg-[#ff6b9d]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6b9d] sm:px-3 sm:py-2 sm:text-sm"
             >
-              🌆 3D World
+              3D World
             </a>
           </li>
           <li className="ml-1 hidden md:block">
@@ -91,7 +92,7 @@ export default function Navbar() {
               href={CONTACT.github}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-[#D99A2B] px-4 py-2.5 text-sm font-semibold text-[#071512] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="rounded-full bg-[#D99A2B] px-4 py-2.5 text-sm font-semibold text-[#050a14] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               GitHub ↗
             </a>

@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { PROJECTS } from '../config/site';
 import type { Project } from '../config/site';
 import ProjectModal from '../components/ProjectModal';
+import ChapterTag from '../components/ChapterTag';
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -20,7 +21,8 @@ export default function Projects() {
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-3xl">
-          <h2 className="reveal text-3xl font-black tracking-tight text-white sm:text-5xl">
+          <ChapterTag index="04" name="Orbit Stops" />
+          <h2 className="reveal mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
             Things I&apos;ve <span className="text-[#D99A2B]">built</span>
           </h2>
           <p className="reveal mt-5 text-white/70 sm:text-lg">
@@ -33,7 +35,7 @@ export default function Projects() {
             <li key={p.title} className="reveal">
               <button
                 onClick={() => setSelected(p)}
-                className="group block h-full w-full overflow-hidden rounded-3xl bg-white/[0.04] text-left ring-1 ring-white/10 transition duration-300 hover:-translate-y-1.5 hover:ring-[#D99A2B]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
+                className="group cosmic-card block h-full w-full overflow-hidden rounded-3xl text-left ring-1 ring-white/10 transition duration-300 hover:-translate-y-1.5 hover:ring-[#D99A2B]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
                 aria-label={`${p.title} — view details`}
               >
                 {p.image ? (

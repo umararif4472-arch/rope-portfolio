@@ -4,6 +4,7 @@
 import { SITE } from '../config/site';
 import { lenisRef } from '../hooks/lenisRef';
 import DotPortrait from '../components/DotPortrait';
+import ChapterTag from '../components/ChapterTag';
 
 export default function Hero() {
   const go = (id: string) => {
@@ -26,12 +27,13 @@ export default function Hero() {
       <div className="mx-auto w-full max-w-6xl px-5 py-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="max-w-2xl">
+          <ChapterTag index="01" name="Launch" />
           {/* Audit fix: on small screens the one-line pill ran UNDER the
               stuck guide medallion and its text was partially hidden.
               Below 680px the pill is width-capped (100vw − 9rem keeps it
               clear of the medallion's left edge) and wraps fully visible
               instead. Desktop rendering is unchanged. */}
-          <p className="reveal inline-flex max-w-full items-center gap-2 rounded-full bg-[#D99A2B]/12 px-4 py-1.5 text-[13px] font-medium text-[#D99A2B] ring-1 ring-[#D99A2B]/30 max-[680px]:max-w-[calc(100vw-9rem)] max-[680px]:text-[12px] max-[680px]:leading-snug">
+          <p className="reveal mt-6 inline-flex max-w-full items-center gap-2 rounded-full bg-[#D99A2B]/12 px-4 py-1.5 text-[13px] font-medium text-[#D99A2B] ring-1 ring-[#D99A2B]/30 max-[680px]:max-w-[calc(100vw-9rem)] max-[680px]:text-[12px] max-[680px]:leading-snug">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99A2B]" aria-hidden="true" />
             {SITE.availability}
           </p>
@@ -75,7 +77,10 @@ export default function Hero() {
           </p>
         </div>
         <div className="reveal flex justify-center lg:justify-end">
-          <DotPortrait />
+          <div className="portrait-orbit">
+            <DotPortrait />
+            <span className="portrait-moon" aria-hidden="true" />
+          </div>
         </div>
         </div>
       </div>

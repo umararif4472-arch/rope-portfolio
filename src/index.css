@@ -267,3 +267,108 @@ html.lenis body {
     transform: translateY(0) scale(1);
   }
 }
+
+/*
+ * COSMIC IDENTITY (2026-12-18) — Umar asked for the Orbit space theme
+ * across the FULL portfolio. Gold/amber accent kept; background is now
+ * deep space navy with a canvas starfield (Starfield.tsx). Every
+ * section is an orbit stop: Launch, Mission, Systems, Orbit, Journey,
+ * Transmission. Motifs are CSS-only, transform/opacity animation.
+ */
+@theme {
+  --color-ink: #050a14;
+  --color-pine: #0a1626;
+}
+html, body { background-color: #050a14; }
+html { scrollbar-color: #d99a2b #050a14; }
+
+/* ringed planet mark */
+.planet-mark { position: relative; display: inline-block; width: 22px; height: 22px; flex: none; }
+.planet-mark-body {
+  position: absolute; left: 50%; top: 50%; width: 11px; height: 11px;
+  transform: translate(-50%, -50%); border-radius: 999px;
+  background: radial-gradient(circle at 32% 30%, #2e9c84 0%, #0f5a4c 55%, #072a25 100%);
+  box-shadow: 0 0 10px rgba(46, 156, 132, 0.55);
+}
+.planet-mark-ring {
+  position: absolute; left: 50%; top: 50%; width: 22px; height: 7px;
+  transform: translate(-50%, -50%) rotate(-16deg); border-radius: 50%;
+  border: 1.5px solid rgba(217, 154, 43, 0.85);
+}
+
+/* chapter eyebrow: 01 — LAUNCH */
+.chapter-tag {
+  display: flex; align-items: center; gap: 0.65rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.34em;
+  text-transform: uppercase; color: #d99a2b;
+}
+.chapter-tag-index { color: rgba(255,255,255,0.45); letter-spacing: 0.2em; }
+.chapter-tag-line {
+  height: 1px; width: 2.6rem; flex: none;
+  background: linear-gradient(90deg, rgba(217,154,43,0.75), rgba(217,154,43,0.05));
+}
+
+/* divider: orbit path between sections */
+.orbit-divider {
+  position: relative; height: 56px; max-width: 72rem; margin: 0 auto;
+  padding: 0 1.25rem; pointer-events: none;
+}
+.orbit-divider-path {
+  position: absolute; left: 1.25rem; right: 1.25rem; top: 50%; height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 5px, transparent 5px 12px);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.orbit-divider-planet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.orbit-divider-moon {
+  position: absolute; left: calc(50% + 34px); top: calc(50% - 13px);
+  width: 5px; height: 5px; border-radius: 999px; background: #e8c37a;
+  box-shadow: 0 0 8px rgba(232, 195, 122, 0.8);
+}
+
+/* cosmic glass card */
+.cosmic-card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 18px 40px rgba(0,0,0,0.35);
+}
+
+/* slow orbit ring around the hero portrait */
+.portrait-orbit { position: relative; }
+.portrait-orbit::before, .portrait-orbit::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  border-radius: 50%; pointer-events: none;
+}
+.portrait-orbit::before {
+  width: 118%; height: 42%;
+  border: 1.5px solid rgba(217,154,43,0.5);
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+.portrait-orbit::after {
+  width: 128%; height: 48%;
+  border: 1px solid rgba(255,255,255,0.14);
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+.portrait-moon {
+  position: absolute; width: 10px; height: 10px; border-radius: 999px;
+  background: radial-gradient(circle at 35% 32%, #ffe9b8, #d99a2b 70%);
+  box-shadow: 0 0 14px rgba(217,154,43,0.85);
+  offset-path: ellipse(59% 21% at 50% 50%);
+  animation: moon-orbit 14s linear infinite;
+  pointer-events: none;
+}
+@keyframes moon-orbit {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@supports not (offset-path: ellipse(1% 1%)) {
+  .portrait-moon { display: none; }
+}
+
+/* signal rings for the contact / transmission stop */
+.signal-rings { position: relative; }
+.signal-rings::before, .signal-rings::after {
+  content: ""; position: absolute; border-radius: 999px; pointer-events: none;
+  border: 1px solid rgba(217,154,43,0.35);
+}
+.signal-rings::before { width: 90px; height: 90px; right: -30px; top: -30px; }
+.signal-rings::after { width: 150px; height: 150px; right: -60px; top: -60px; border-color: rgba(217,154,43,0.16); }

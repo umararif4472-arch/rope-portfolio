@@ -21,6 +21,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../store/useStore';
 import { lenisRef } from '../hooks/lenisRef';
+import { PlanetMark } from '../components/ChapterTag';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -241,7 +242,7 @@ export default function SpaceChapter() {
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(ellipse 90% 65% at 72% 42%, rgba(23,92,79,0.5) 0%, rgba(7,21,18,0) 60%), radial-gradient(ellipse 60% 40% at 85% 90%, rgba(217,154,43,0.12) 0%, rgba(7,21,18,0) 65%), linear-gradient(180deg, #050f0d 0%, #071512 45%, #050f0d 100%)',
+            'radial-gradient(ellipse 90% 65% at 72% 42%, rgba(23,92,79,0.5) 0%, rgba(5,10,20,0) 60%), radial-gradient(ellipse 60% 40% at 85% 90%, rgba(217,154,43,0.12) 0%, rgba(5,10,20,0) 65%), linear-gradient(180deg, #04080f 0%, #050a14 45%, #04080f 100%)',
         }}
       />
       {shouldMount && !sceneFailed ? (
@@ -258,7 +259,7 @@ export default function SpaceChapter() {
       )}
       {/* Left-side scrim so copy stays readable over the stars. */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#071512]/85 via-[#071512]/35 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050a14]/85 via-[#050a14]/35 to-transparent"
         aria-hidden="true"
       />
     </>
@@ -266,8 +267,11 @@ export default function SpaceChapter() {
 
   const heading = (
     <div className="max-w-xl">
-      <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D99A2B]">
-        Chapter — In Orbit
+      <p className="chapter-tag">
+        <PlanetMark />
+        <span className="chapter-tag-index">05</span>
+        <span className="chapter-tag-line" aria-hidden="true" />
+        <span>In Orbit</span>
       </p>
       <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">
         Seven builds, <span className="text-[#D99A2B]">one orbit.</span>

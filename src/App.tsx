@@ -31,6 +31,8 @@ import IntroOverlay from './components/IntroOverlay';
 import SpeechBubble from './components/SpeechBubble';
 import GuideMedallion from './components/GuideMedallion';
 import FallbackGuide from './components/FallbackGuide';
+import Starfield from './components/Starfield';
+import { OrbitDivider } from './components/ChapterTag';
 
 // Three.js layers load as separate chunks so the page content paints
 // before the 3D code arrives. The medallion covers the guide's spot
@@ -219,7 +221,7 @@ export default function App() {
   }, [loadingDone, introRevealed]);
 
   return (
-    <div className="min-h-screen bg-[#071512] font-sans text-white antialiased">
+    <div className="min-h-screen bg-[#050a14] font-sans text-white antialiased">
       <a
         href="#about"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[#D99A2B] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#071512]"
@@ -227,14 +229,20 @@ export default function App() {
         Skip to content
       </a>
 
+      <Starfield />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero />
+        <OrbitDivider />
         <About />
+        <OrbitDivider />
         <Skills />
+        <OrbitDivider />
         <Projects />
         <SpaceChapter />
+        <OrbitDivider />
         <Experience />
+        <OrbitDivider />
         <Contact />
       </main>
 

@@ -10,6 +10,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { CONTACT, SITE } from '../config/site';
+import ChapterTag from '../components/ChapterTag';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -67,8 +68,9 @@ export default function Contact() {
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-12 pr-0 sm:pr-24 lg:grid-cols-2 lg:pr-0">
-          <div>
-            <h2 className="reveal text-3xl font-black tracking-tight text-white sm:text-5xl">
+          <div className="signal-rings">
+            <ChapterTag index="07" name="Transmission" />
+            <h2 className="reveal mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
               Let&apos;s <span className="text-[#D99A2B]">talk</span>
             </h2>
             <p className="reveal mt-5 leading-relaxed text-white/70 sm:text-lg">
@@ -80,7 +82,7 @@ export default function Contact() {
                 href={`mailto:${CONTACT.email}`}
                 className="block w-fit rounded-lg font-medium text-white underline decoration-[#D99A2B] decoration-2 underline-offset-4 hover:text-[#D99A2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
               >
-                ✉️ {CONTACT.email}
+                {CONTACT.email}
               </a>
               <a
                 href={CONTACT.github}
@@ -88,7 +90,7 @@ export default function Contact() {
                 rel="noreferrer"
                 className="block w-fit rounded-lg font-medium text-white underline decoration-[#D99A2B] decoration-2 underline-offset-4 hover:text-[#D99A2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
               >
-                🐙 github.com/umararif4472-arch
+                github.com/umararif4472-arch
               </a>
               {CONTACT.linkedin && (
                 <a
@@ -97,7 +99,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="block w-fit rounded-lg font-medium text-white underline decoration-[#D99A2B] decoration-2 underline-offset-4 hover:text-[#D99A2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
                 >
-                  💼 LinkedIn
+                  LinkedIn
                 </a>
               )}
               <a
@@ -106,14 +108,14 @@ export default function Contact() {
                 rel="noreferrer"
                 className="block w-fit rounded-lg font-medium text-white underline decoration-[#D99A2B] decoration-2 underline-offset-4 hover:text-[#D99A2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
               >
-                📸 Instagram (@umar_arif_rana_25)
+                Instagram (@umar_arif_rana_25)
               </a>
             </div>
           </div>
 
           <form
             onSubmit={onSubmit}
-            className="reveal space-y-4 rounded-3xl bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-8"
+            className="reveal cosmic-card space-y-4 rounded-3xl p-6 ring-1 ring-white/10 sm:p-8"
             aria-label="Send me a message"
           >
             <div>
@@ -163,13 +165,13 @@ export default function Contact() {
               type="submit"
               disabled={status === 'sending'}
               aria-busy={status === 'sending'}
-              className="w-full rounded-full bg-[#D99A2B] px-6 py-3 text-sm font-bold text-[#071512] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-wait disabled:opacity-60"
+              className="w-full rounded-full bg-[#D99A2B] px-6 py-3 text-sm font-bold text-[#050a14] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-wait disabled:opacity-60"
             >
               {status === 'sending' ? 'Sending…' : 'Send message →'}
             </button>
             {status === 'sent' && (
               <p className="text-center text-sm text-[#D99A2B]" role="status">
-                Message sent — Umar will reply soon. 📩
+                Message sent — Umar will reply soon.
               </p>
             )}
             {status === 'error' && (
@@ -192,7 +194,7 @@ export default function Contact() {
         <footer className="mt-24 border-t border-white/10 pt-8 pb-4 text-center text-sm text-white/50">
           <p>
             © {new Date().getFullYear()} {SITE.name} · {SITE.location} · Built
-            with React, TypeScript and one very brave rope. 🪢
+            with React, TypeScript, one brave rope — and a small orbit of stars.
           </p>
         </footer>
       </div>

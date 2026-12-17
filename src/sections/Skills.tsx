@@ -1,5 +1,6 @@
 /** Skills — grouped skill cards from config (SKILL_GROUPS). */
 import { SKILL_GROUPS } from '../config/site';
+import ChapterTag, { PlanetMark } from '../components/ChapterTag';
 
 export default function Skills() {
   return (
@@ -11,7 +12,8 @@ export default function Skills() {
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-3xl">
-          <h2 className="reveal text-3xl font-black tracking-tight text-white sm:text-5xl">
+          <ChapterTag index="03" name="Systems" />
+          <h2 className="reveal mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
             My <span className="text-[#D99A2B]">skills</span>
           </h2>
           <p className="reveal mt-5 text-white/70 sm:text-lg">
@@ -23,9 +25,12 @@ export default function Skills() {
           {SKILL_GROUPS.map((group) => (
             <article
               key={group.title}
-              className="reveal rounded-3xl bg-white/[0.04] p-6 ring-1 ring-white/10 transition hover:ring-[#D99A2B]/40"
+              className="reveal cosmic-card rounded-3xl p-6 ring-1 ring-white/10 transition hover:ring-[#D99A2B]/40"
             >
-              <h3 className="font-bold text-[#D99A2B]">{group.title}</h3>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-bold text-[#D99A2B]">{group.title}</h3>
+                <PlanetMark />
+              </div>
               <ul className="mt-4 space-y-2.5">
                 {group.skills.map((skill) => (
                   <li key={skill} className="flex items-center gap-2.5 text-white/85">

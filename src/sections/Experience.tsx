@@ -1,5 +1,6 @@
 /** Experience — a simple vertical timeline from config (EXPERIENCE). */
 import { EXPERIENCE } from '../config/site';
+import ChapterTag from '../components/ChapterTag';
 
 export default function Experience() {
   return (
@@ -11,15 +12,16 @@ export default function Experience() {
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="max-w-3xl">
-          <h2 className="reveal text-3xl font-black tracking-tight text-white sm:text-5xl">
+          <ChapterTag index="06" name="Journey" />
+          <h2 className="reveal mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
             My <span className="text-[#D99A2B]">journey</span>
           </h2>
         </div>
-        <ol className="relative mt-12 max-w-3xl space-y-10 border-l border-white/10 pl-8 pr-0 sm:mr-24">
+        <ol className="relative mt-12 max-w-3xl space-y-10 border-l border-dashed border-[#D99A2B]/35 pl-8 pr-0 sm:mr-24">
           {EXPERIENCE.map((item) => (
             <li key={item.role + item.place} className="reveal relative">
               <span
-                className="absolute -left-[37px] top-1.5 h-4 w-4 rounded-full border-4 border-[#071512] bg-[#D99A2B]"
+                className="absolute -left-[38px] top-1 h-5 w-5 rounded-full border border-[#D99A2B]/70 bg-[#050a14] shadow-[0_0_12px_rgba(217,154,43,0.45)] after:absolute after:left-1/2 after:top-1/2 after:h-2 after:w-2 after:-translate-x-1/2 after:-translate-y-1/2 after:rounded-full after:bg-[#D99A2B]"
                 aria-hidden="true"
               />
               <p className="text-xs font-semibold uppercase tracking-widest text-[#D99A2B]">
