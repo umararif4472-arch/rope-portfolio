@@ -69,4 +69,5 @@ Python, REST APIs, and offline-first mobile app development.
 - 3D World: https://umararifrana.web.app/world/
 - LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
 - GitHub: https://github.com/umararif4472-arch
-- Instagram: https://www.instagram.com/umar._.4472/
+- Instagram (primary): https://www.instagram.com/umar_arif_rana_25/
+- Instagram (also): https://www.instagram.com/umar._.4472/

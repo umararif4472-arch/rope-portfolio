@@ -100,6 +100,14 @@ export default function Contact() {
                   💼 LinkedIn
                 </a>
               )}
+              <a
+                href={CONTACT.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="block w-fit rounded-lg font-medium text-white underline decoration-[#D99A2B] decoration-2 underline-offset-4 hover:text-[#D99A2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
+              >
+                📸 Instagram (@umar_arif_rana_25)
+              </a>
             </div>
           </div>
 

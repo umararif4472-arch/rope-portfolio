@@ -40,6 +40,8 @@ export const CONTACT = {
   github: 'https://github.com/umararif4472-arch',
   /** Umar's real LinkedIn profile (verified from his signed-in profile). */
   linkedin: 'https://www.linkedin.com/in/umar-arif-rana-36118a382/',
+  /** Umar's primary Instagram (confirmed by him 2026-12-17). */
+  instagram: 'https://www.instagram.com/umar_arif_rana_25/',
 };
 
 // ---------------------------------------------------------------------------
