@@ -21,10 +21,10 @@ export default function Hero() {
     >
       {/* soft amber glow, top right — behind the hanging guide */}
       <div
-        className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full bg-[#D99A2B]/10 blur-3xl"
+        className="pointer-events-none absolute right-0 top-0 translate-x-1/3 -translate-y-1/3 h-[560px] w-[560px] rounded-full bg-[#D99A2B]/10 blur-3xl"
         aria-hidden="true"
       />
-      <div className="mx-auto w-full max-w-6xl px-5 py-20">
+      <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-44 sm:py-20">
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="max-w-2xl">
           <ChapterTag index="01" name="Launch" />
@@ -37,7 +37,7 @@ export default function Hero() {
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99A2B]" aria-hidden="true" />
             {SITE.availability}
           </p>
-          <h1 className="reveal mt-6 text-5xl font-black leading-[1.04] tracking-tight text-white sm:text-7xl">
+          <h1 className="reveal mt-6 max-w-[10ch] text-[clamp(2.3rem,10.5vw,3rem)] font-black leading-[1.04] tracking-tight text-white sm:max-w-none sm:text-7xl">
             {SITE.name}
           </h1>
           <p className="reveal mt-4 text-xl font-semibold text-[#D99A2B] sm:text-2xl">

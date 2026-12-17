@@ -35,7 +35,7 @@ export default function Starfield() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const build = () => {
-      const w = window.innerWidth;
+      const w = document.documentElement.clientWidth;
       const h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
@@ -54,7 +54,7 @@ export default function Starfield() {
     };
 
     const draw = (t: number) => {
-      const w = window.innerWidth;
+      const w = document.documentElement.clientWidth;
       const h = window.innerHeight;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
@@ -131,7 +131,7 @@ export default function Starfield() {
       <canvas
         ref={ref}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0"
+        className="pointer-events-none fixed inset-0 z-0 h-full w-full"
       />
     </>
   );

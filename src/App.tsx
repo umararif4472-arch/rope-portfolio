@@ -221,7 +221,7 @@ export default function App() {
   }, [loadingDone, introRevealed]);
 
   return (
-    <div className="min-h-screen bg-[#050a14] font-sans text-white antialiased">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#050a14] font-sans text-white antialiased">
       <a
         href="#about"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[#D99A2B] focus:px-4 focus:py-2 focus:font-semibold focus:text-[#071512]"

@@ -40,7 +40,7 @@ export default function Navbar() {
           className="flex shrink-0 items-center gap-2.5 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D99A2B]"
           aria-label={`${SITE.name} — back to top`}
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#D99A2B] text-sm font-black text-[#050a14]">
+          <span className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-[#D99A2B] text-sm font-black text-[#050a14]">
             {SITE.name.split(' ').map((n) => n[0]).slice(0, 2).join('')}
             <span className="pointer-events-none absolute left-1/2 top-1/2 h-[15px] w-[46px] -translate-x-1/2 -translate-y-1/2 -rotate-[16deg] rounded-[50%] border border-[#D99A2B]/70" aria-hidden="true" />
           </span>
@@ -63,7 +63,11 @@ export default function Navbar() {
             <li
               key={s.id}
               className={
-                s.id === 'hero' ? 'shrink-0 max-[400px]:hidden' : 'shrink-0'
+                ['hero','about','skills','experience'].includes(s.id)
+                  ? 'shrink-0 max-sm:hidden'
+                  : s.id === 'contact'
+                    ? 'shrink-0 max-[380px]:hidden'
+                    : 'shrink-0'
               }
             >
               <button

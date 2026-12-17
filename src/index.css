@@ -19,8 +19,10 @@ html {
 
 body {
   background-color: #071512;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
+html, #root { overflow-x: clip; max-width: 100%; }
 
 /*
  * FIXED GUIDE (fix pass 5) — the model NEVER moves.
@@ -136,14 +138,14 @@ body {
 }
 @media (max-width: 767px) {
   .guide-sway {
-    right: 12px;
-    width: 168px;
-    height: calc(var(--guide-nav-h, 70px) + 14px + 250px);
+    right: 8px;
+    width: 124px;
+    height: calc(var(--guide-nav-h, 70px) + 14px + 186px);
   }
   .guide-model3d {
     top: calc(var(--guide-nav-h, 70px) + 14px);
-    width: 168px;
-    height: 250px;
+    width: 124px;
+    height: 186px;
   }
   .guide-model3d .guide-model-placeholder {
     width: 76px;
@@ -372,3 +374,11 @@ html { scrollbar-color: #d99a2b #050a14; }
 }
 .signal-rings::before { width: 90px; height: 90px; right: -30px; top: -30px; }
 .signal-rings::after { width: 150px; height: 150px; right: -60px; top: -60px; border-color: rgba(217,154,43,0.16); }
+
+/* Mobile edge safety (Umar screenshot 2026-12-18: abnormal side band) */
+@media (max-width: 767px) {
+  .portrait-orbit::before { width: 106%; }
+  .portrait-orbit::after { width: 112%; }
+  .signal-rings::before { right: 0; top: -20px; width: 64px; height: 64px; }
+  .signal-rings::after { right: -18px; top: -38px; width: 104px; height: 104px; }
+}
