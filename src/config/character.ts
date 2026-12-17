@@ -100,8 +100,8 @@ export const CHARACTER = {
   // -------------------------------------------------------------------------
   modelWidthDesktopPx: 212,
   modelHeightDesktopPx: 312,
-  modelWidthMobilePx: 168,
-  modelHeightMobilePx: 250,
+  modelWidthMobilePx: 124,
+  modelHeightMobilePx: 186,
   // -------------------------------------------------------------------------
   //  SUBTLE LIFE (motion pass, 2026-11-10) — Umar reversed the freeze:
   //  he now wants the model to "do some movement and feel real", with
@@ -289,7 +289,7 @@ export const CHARACTER = {
   fixedNavGapPx: 14,
   /** Distance (px) from the RIGHT edge of the screen — desktop / mobile. */
   fixedRightDesktopPx: 16,
-  fixedRightMobilePx: 12,
+  fixedRightMobilePx: 8,
   /** Fallback total `top` (px) if the navbar can't be measured. */
   fixedTopFallbackDesktopPx: 92,
   fixedTopFallbackMobilePx: 84,

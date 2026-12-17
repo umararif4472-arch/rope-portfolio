@@ -115,9 +115,9 @@ const POSE = {
   rightShin: new THREE.Vector3(0.045, -1, 0),
 };
 
-/** Where the hands meet — the rope's grip point, in model space. */
-const GRIP = new THREE.Vector3(0, 2.0, 0.04);
-/** Model-space Y that sits at the vertical centre of the frame. */
+/** Model-space Y that sits at the vertical centre of the frame.
+ *  (The hands meet at model y ≈ 2.0 — the DOM rope's extension
+ *  into the container is sized from that; see index.css.) */
 const FRAME_CENTER_Y = 1.01;
 
 /**
@@ -503,13 +503,11 @@ export function HangingFigure({
   return (
     <group position={[0, -FRAME_CENTER_Y, 0]}>
       <primitive object={scene} />
-      {/* the rope inside the frame: a static cylinder from above the
-          frame's top edge down to his hands, plus a small knot where
-          the hands meet */}
-      <mesh position={[GRIP.x, GRIP.y + 0.65, GRIP.z]}>
-        <cylinderGeometry args={[0.018, 0.018, 1.34, 10]} />
-        <meshStandardMaterial color={ROPE.color} roughness={0.85} />
-      </mesh>
+      {/* No in-scene rope cylinder: the DOM rope (.guide-model-rope)
+          is the ONE rope, extending behind this transparent canvas
+          into his hands. A cylinder here rendered thinner than the
+          DOM segment and a few px beside it — a double/broken rope
+          (Umar, 2026-12-18). */}
     </group>
   );
 }
@@ -1172,8 +1170,10 @@ export default function GuideModel3D({ onFail }: { onFail: () => void }) {
       }
     >
       <div className="guide-model3d" data-guide-model3d="true">
-        {/* the rope: viewport top → the container's top edge, where
-            the in-scene rope takes over down to his hands. It lives
+        {/* the rope: viewport top → his hands in ONE DOM segment
+            (extends into the container behind the transparent
+            canvas; see .guide-model-rope in index.css for why the
+            old hand-over at the container edge looked broken). It lives
             inside the sway/choreography layer and is a full
             viewport tall, so at every climb/descent offset its
             visible length above his hands shrinks/grows with him
