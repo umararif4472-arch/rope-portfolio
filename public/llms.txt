@@ -19,6 +19,12 @@
   built a web scraping project and published it on GitHub
 - Email: umararif4472@gmail.com
 
+## Direction
+
+Alongside web and mobile development, Umar Arif Rana is moving into
+cyber security and AI engineering, building on his web-scraping
+background from his Artistic Milliners IT internship.
+
 ## Skills
 
 React, TypeScript, Flutter, Dart, Firebase, Three.js, Django, Flask,
@@ -46,6 +52,9 @@ Python, REST APIs, and offline-first mobile app development.
   internship at Artistic Milliners that collects product reviews through
   public APIs at zero monthly cost.
   Code: https://github.com/umararif4472-arch/target-reviews-scraper
+- RIUS Adventure — a Unity PC game set in a 3D model of Riphah
+  International University Sahiwal: story missions, BMW car races,
+  drone challenges, and a campus + Riverfront open world.
 - PatternLab — a Flutter architecture lab: feature-first clean
   architecture, Riverpod, Bloc/Cubit, offline-first caching.
 - Umar's World — a walkable 3D portfolio city (Three.js) with a rideable
@@ -56,6 +65,7 @@ Python, REST APIs, and offline-first mobile app development.
 ## Profiles
 
 - Portfolio: https://umararifrana.web.app/
+- About / Who is Umar Arif: https://umararifrana.web.app/about-umar-arif/
 - 3D World: https://umararifrana.web.app/world/
 - LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
 - GitHub: https://github.com/umararif4472-arch
