@@ -17,8 +17,9 @@ import { SITE } from './site';
  * `model-v3.glb`, …): firebase.json serves every `*.glb` with a
  * one-year `immutable` cache header, so an updated model shipped under
  * the SAME name would never reach phones that already downloaded the
- * old one. The un-optimized source stays at `public/model.glb` as a
- * backup but is no longer referenced here.
+ * old one. The un-optimized source stays at `source-assets/model.glb`
+ * as a backup (outside `public/`, so it is not deployed) and is no
+ * longer referenced here.
  * While the file is missing (or fails to load) a cute procedural
  * character built from Three.js shapes takes over, so the site never
  * breaks.

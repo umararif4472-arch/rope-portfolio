@@ -25,8 +25,8 @@ npm run preview # preview the production build locally
 
 | Item | Where it goes | Status |
 | --- | --- | --- |
-| **Your rigged model** `model.glb` with animation clips | `public/model.glb` | ⏳ not yet — a charming procedural character covers for it |
-| **LinkedIn URL** | `src/config/site.ts` → `CONTACT.linkedin` | ⏳ empty (button hidden until filled) |
+| **Your rigged model** (optimized) | `public/model-v2.glb` (path in `src/config/character.ts` → `MODEL_PATH`) | ✅ live — un-optimized source backup at `source-assets/model.glb` (not deployed) |
+| **LinkedIn URL** | `src/config/site.ts` → `CONTACT.linkedin` | ✅ set |
 | **Real project screenshots** | `public/projects/*.png` + set `image` in `src/config/site.ts` | ⏳ gradient covers shown until then |
 | **EmailJS keys** (optional) | only if you replace the mailto form — see `src/sections/Contact.tsx` | optional |
 
@@ -46,7 +46,8 @@ src/
               ProceduralCharacter.tsx (the stand-in character)
   components/ Navbar, SpeechBubble, LoadingScreen, ProjectModal, FallbackGuide
   sections/   Hero, About, Skills, Projects, Experience, Contact
-public/       model.glb goes here · guide-fallback.webp · favicon.svg
+public/       model-v2.glb (live guide model) · guide-fallback.webp · favicon.svg
+source-assets/ un-optimized model.glb source backup (kept in repo, not deployed)
 scripts/      deploy-firebase.mjs (Firebase Hosting REST deploy)
 .github/      optional backup workflow → GitHub Pages
 ```
@@ -78,8 +79,9 @@ You don't need to model anything from scratch:
    ThumbsUp, Scared, Swing) in `src/config/character.ts`.
 5. Export: File → Export → **glTF 2.0 (.glb)**, tick "Include Animations",
    and enable Draco compression if offered (the loader is Draco-ready).
-6. Save the file as **`public/model.glb`**, rebuild, done — the site uses it
-   automatically. Clip named differently? Just update the `CLIPS` map in
+6. Save the optimized file as **`public/model-v3.glb`** (next version number —
+   `*.glb` is served with a one-year immutable cache), point `MODEL_PATH` in
+   `src/config/character.ts` at it, rebuild, done. Clip named differently? Just update the `CLIPS` map in
    `src/config/character.ts`; missing clips fall back to procedural bone
    animation, and a missing/broken file falls back to the built-in
    procedural character.
