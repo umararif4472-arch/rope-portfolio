@@ -54,7 +54,7 @@ export type Mood = keyof typeof CLIPS;
  * ---------------------------------------------------------------------------
  *  `useImageGuide: true` (the current live behaviour, fix pass 3):
  *  the visible guide is Umar's ACTUAL 3D-avatar render
- *  (public/guide-fallback.webp) shown as a round medallion — exact
+ *  (public/guide-fallback-v2.webp) shown as a round medallion — exact
  *  likeness, because it IS his picture.
  *
  *  `guideMode: 'fixed'` (fix pass 5 — Umar's final word on motion):
@@ -295,7 +295,7 @@ export const CHARACTER = {
   fixedTopFallbackDesktopPx: 92,
   fixedTopFallbackMobilePx: 84,
   /** His avatar render, relative to the site base (public/ folder). */
-  imageFile: 'guide-fallback.webp',
+  imageFile: 'guide-fallback-v2.webp',
   /** Medallion diameter in px — desktop / mobile. */
   sizeDesktopPx: 160,
   sizeMobilePx: 104,

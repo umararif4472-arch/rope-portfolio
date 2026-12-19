@@ -2,7 +2,7 @@
  * FallbackGuide — the graceful 2D fallback when WebGL is unavailable.
  *
  * Instead of the 3D character you get his 3D-avatar portrait
- * (public/guide-fallback.webp) as a small fixed companion, bottom-right,
+ * (public/guide-fallback-v2.webp) as a small fixed companion, bottom-right,
  * with the same section texts from config shown beside it. No physics,
  * no swinging — just a friendly guide that still explains every section.
  */
@@ -44,7 +44,7 @@ export default function FallbackGuide() {
         />
       </div>
       <img
-        src={`${import.meta.env.BASE_URL}guide-fallback.webp`}
+        src={`${import.meta.env.BASE_URL}guide-fallback-v2.webp`}
         alt={`3D avatar of ${SITE.name}, your guide`}
         width={76}
         height={100}

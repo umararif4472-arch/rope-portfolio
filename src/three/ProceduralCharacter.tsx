@@ -17,7 +17,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore, prefersReducedMotion } from '../store/useStore';
 
-// Colours matched to Umar's real 3D avatar (public/guide-fallback.webp):
+// Colours matched to Umar's real 3D avatar (public/guide-fallback-v2.webp):
 // warm brown skin, black swept hair + full black beard, black sunglasses,
 // NAVY polo with a GOLD collar, BLACK long arm sleeves, dark trousers.
 const NAVY = '#1E3A5F'; // polo shirt
